@@ -1,5 +1,7 @@
 # SVG 编辑器 CLI：Phase 1
 
+GitHub 仓库：[zhang66678/software_design_PJ](https://github.com/zhang66678/software_design_PJ)
+
 [课程需求](../phase_cli_1.md) · [运行与使用](../README.md) · [架构图源文件](architecture.puml)
 
 ## 架构方案
