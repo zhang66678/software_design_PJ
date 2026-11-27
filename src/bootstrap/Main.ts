@@ -8,6 +8,8 @@ import { NodeSvgStorage } from "../infrastructure/storage/NodeSvgStorage.js";
 import { SvgCodec } from "../infrastructure/svg/SvgCodec.js";
 import { builtinCommands } from "../plugins/builtin/builtinCommands.js";
 import { builtinShapeProviders } from "../plugins/builtin/builtinShapeProviders.js";
+import dir, { manifest as dirManifest } from "../plugins/dir/index.js";
+import stats, { manifest as statsManifest } from "../plugins/stats/index.js";
 import { CliLoop } from "../presentation/cli/CliLoop.js";
 import { CommandRegistry } from "../presentation/cli/CommandRegistry.js";
 import { Tokenizer } from "../presentation/cli/Tokenizer.js";
@@ -47,7 +49,8 @@ export class Main {
   }
 
   private loadCodePlugins(host: PluginHost): void {
-    void host; // Optional plugins are composed here, after baseline registration.
+    host.load(stats, statsManifest);
+    host.load(dir, dirManifest);
   }
 }
 
