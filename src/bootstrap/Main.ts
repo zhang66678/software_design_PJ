@@ -9,6 +9,7 @@ import { SvgCodec } from "../infrastructure/svg/SvgCodec.js";
 import { builtinCommands } from "../plugins/builtin/builtinCommands.js";
 import { builtinShapeProviders } from "../plugins/builtin/builtinShapeProviders.js";
 import dir, { manifest as dirManifest } from "../plugins/dir/index.js";
+import box, { manifest as boxManifest } from "../plugins/shape-box/index.js";
 import stats, { manifest as statsManifest } from "../plugins/stats/index.js";
 import { CliLoop } from "../presentation/cli/CliLoop.js";
 import { CommandRegistry } from "../presentation/cli/CommandRegistry.js";
@@ -51,6 +52,7 @@ export class Main {
   private loadCodePlugins(host: PluginHost): void {
     host.load(stats, statsManifest);
     host.load(dir, dirManifest);
+    host.load(box, boxManifest, { fill: "#4a90d9" });
   }
 }
 
