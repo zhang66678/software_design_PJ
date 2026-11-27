@@ -11,6 +11,7 @@ import { builtinShapeProviders } from "../plugins/builtin/builtinShapeProviders.
 import dir, { manifest as dirManifest } from "../plugins/dir/index.js";
 import box, { manifest as boxManifest } from "../plugins/shape-box/index.js";
 import stats, { manifest as statsManifest } from "../plugins/stats/index.js";
+import star, { manifest as starManifest } from "../plugins/tree-star/index.js";
 import { CliLoop } from "../presentation/cli/CliLoop.js";
 import { CommandRegistry } from "../presentation/cli/CommandRegistry.js";
 import { Tokenizer } from "../presentation/cli/Tokenizer.js";
@@ -53,6 +54,7 @@ export class Main {
     host.load(stats, statsManifest);
     host.load(dir, dirManifest);
     host.load(box, boxManifest, { fill: "#4a90d9" });
+    host.load(star, starManifest);
   }
 }
 

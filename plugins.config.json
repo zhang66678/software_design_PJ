@@ -1,10 +1,8 @@
 {
   "plugins": [
-    {
-      "module": "./dist/plugins/stats"
-    },
-    {
-      "module": "./dist/plugins/dir"
-    }
+    { "module": "./dist/plugins/stats" },
+    { "module": "./dist/plugins/dir" },
+    { "module": "./dist/plugins/shape-box", "options": { "fill": "#4a90d9" } },
+    { "module": "./dist/plugins/tree-star" }
   ]
 }
