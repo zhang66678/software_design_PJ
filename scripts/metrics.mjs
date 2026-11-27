@@ -59,17 +59,39 @@ function total(files, category) {
 }
 
 function duty(path) {
-  if (path.startsWith("vscode-extension/")) return "编辑器宿主接入与 SVG 符号解析";
-  const [, layer, part] = path.split("/");
-  if (layer === "bootstrap") return "启动组合、配置解释、激活与发布";
-  if (layer === "plugins") return `提供 ${part} 扩展实现`;
+  const parts = path.split("/");
+  const file = parts.at(-1);
+  const name = file.slice(0, -3);
+  if (path.startsWith("vscode-extension/")) {
+    return name === "extension" ? "注册 Explorer 装饰和 Outline 符号提供器" : `${name} 的编辑器扩展实现`;
+  }
+  const [, layer, part] = parts;
+  if (layer === "bootstrap") {
+    return {
+      "Main.ts": "启动入口和组合根",
+      "ConfigLoader.ts": "配置验证、模块查找和求值",
+      "PluginHost.ts": "激活暂存、清单比对、原子发布",
+    }[file];
+  }
+  if (layer === "plugins") return `${part} 插件的 ${name === "index" ? "激活入口" : name}`;
   const duties = {
-    domain: "图形与文档规则",
-    application: "编辑用例、历史或扩展契约",
-    infrastructure: "终端、文件存储或 SVG 编解码",
-    presentation: "命令输入、分派或展示",
+    arguments: "命令参数校验",
+    cli: "CLI 分词、循环或分派",
+    commands: "命令用例",
+    document: "文档层级与全局 id",
+    errors: "分层错误类型",
+    extensions: "扩展接口、协议或注册表",
+    factories: "依据注册项创建和读回图形",
+    formatters: "将模型或异常转成终端文本",
+    history: "快照与撤销重做记录",
+    ports: "外部 I/O 接口",
+    session: "当前文档、文件路径和保存点",
+    shapes: "图形、样式与公开描述",
+    storage: "SVG 文件存储适配",
+    svg: "SVG XML 编解码",
+    terminal: "交互终端适配",
   };
-  return duties[layer];
+  return `${name} · ${duties[part]}`;
 }
 
 const oldFiles = collect(before);
@@ -97,7 +119,7 @@ for (const category of groups) {
     const a = oldFiles.get(path) ?? zero;
     const b = newFiles.get(path) ?? zero;
     const status = !oldFiles.has(path) ? "，新增" : !newFiles.has(path) ? "，移除" : "";
-    output.push(`- \`${path}\`。 ${duty(path)}${status}。行数 ${a.lines} → ${b.lines}，圈复杂度 ${a.complexity} → ${b.complexity}（${b.complexity - a.complexity}）。`);
+    output.push(`- \`${path}\`。${duty(path)}${status}。行数 ${a.lines} → ${b.lines}，圈复杂度 ${a.complexity} → ${b.complexity}（${b.complexity - a.complexity}）。`);
   }
 }
 process.stdout.write(`${output.join("\n")}\n`);

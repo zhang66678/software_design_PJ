@@ -1,0 +1,6 @@
+{
+  "stdout": "svg-editor 0.1.0 — type 'help' for commands\ncanvas 800x600 created\nbox#n1 created\nbox#n2 created\nline#arrow1 created\ng#flowchart created with 3 children\nbox#n2 moved by (0,100)\nundone: box#n2 moved by (0,100)\nbox#n2 updated: fill=\"#f5a623\"\nbox#n2 updated: label=\"处理数据 v2\"\nundone: box#n2 updated: label=\"处理数据 v2\"\nsvg (800x600) *\n└── g#flowchart *\n    ├── g#n1 (box) *\n    │   ├── rect#n1-rect  x=120 y=100 width=160 height=60  fill=#4a90d9 *\n    │   └── text#n1-label  x=140 y=135  \"开始\" *\n    ├── g#n2 (box) *\n    │   ├── rect#n2-rect  x=520 y=100 width=160 height=60  fill=#f5a623 *\n    │   └── text#n2-label  x=540 y=135  \"处理数据\" *\n    └── line#arrow1  x1=280 y1=130 x2=520 y2=130  stroke=black *\nsaved to flowchart-box.svg (8 elements)\nread flowchart-box.svg (8 elements)\ng#n2 (box)\n├── rect#n2-rect  x=520 y=100 width=160 height=60  fill=#f5a623\n└── text#n2-label  x=540 y=135  \"处理数据\"\n",
+  "stderr": "",
+  "savedSvg": "flowchart-box.svg",
+  "sha256": "561f94b863007ce537373c69ba1c51fa75bede849c4214d213d8003fc25b2b3e"
+}

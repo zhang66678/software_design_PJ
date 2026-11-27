@@ -1,0 +1,41 @@
+@startuml
+title SVG CLI Phase 2 — 模块依赖
+skinparam componentStyle rectangle
+component "bootstrap\nMain / PluginHost / ConfigLoader" as Boot
+component "presentation\nCLI / 命令注册消费 / 树渲染" as UI
+component "application\n用例 / 快照历史 / ShapeFactory" as App
+component "application/extensions\n四个接口 / 注册表 / PluginContext" as API
+component "domain\nSvgDocument / Shape / Group" as Domain
+component "infrastructure\nSvgCodec / SVG 存储 / 终端" as Infra
+component "plugins/builtin\n默认命令和形状提供器" as Builtin
+component "plugins\nstats / dir / shape-box / tree-star" as Plugins
+component "Node.js / saxes" as External <<external>>
+artifact "plugins.config.json" as Config
+
+Config ..> Boot : 模块、次序、options
+Boot --> API : 注册和发布
+Boot --> Builtin : 默认装配
+Boot --> Plugins : 代码导入或配置解析
+Boot --> UI
+Boot --> App
+Boot --> Infra
+Builtin --> API
+Builtin --> App : 既有用例
+Builtin --> UI : 内置显示命令
+Builtin --> Domain
+Plugins --> API : 实现扩展点
+Plugins --> App : 公共命令协议
+Plugins --> Domain : 组合与公开方法
+Plugins --> External : dir 适配器
+UI --> API : 命令和标签
+UI --> App
+UI --> Domain
+App --> API : 图形提供器和属性处理器
+API --> Domain : 公共类型
+API ..> App : 命令签名使用类型
+App --> Domain
+Infra --> App : 存储接口、工厂
+Infra --> UI : Terminal 接口
+Infra --> Domain
+Infra --> External
+@enduml

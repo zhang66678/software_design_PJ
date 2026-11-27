@@ -1,6 +1,6 @@
 # SVG 编辑器 CLI
 
-软件设计课程 Phase 1 项目，使用 TypeScript 和 Node.js 创建、编辑及读写 SVG。内置 rect、circle、ellipse、line、text、g 六种类型，支持嵌套容器、文档树和整条编辑命令的撤销重做。
+软件设计课程 Lab 1 Phase 2 项目，使用 TypeScript 和 Node.js 创建、编辑及读写 SVG。内置 rect、circle、ellipse、line、text、g 六种类型，支持嵌套容器、文档树和整条编辑命令的撤销重做。Phase 2 增加可插拔的 CLI 扩展和独立的 VSCode 扩展。
 
 ## 安装与运行
 
@@ -12,6 +12,10 @@ npm run cli
 ```
 
 启动时自动编译，然后显示 `svg>` 提示符。输入 `help` 查看命令，按 `Ctrl+C` 退出。PowerShell 若限制运行 npm.ps1，可将 npm 换成 npm.cmd。
+
+默认通过代码装配启用 `stats`、`dir`、`box` 和树标签。用 `npm run cli -- --config plugins.config.json` 走配置装配，或用 `npm run cli -- --no-plugins` 启动 Phase 1 的内置能力。
+
+[Phase 2 实验报告](doc/README.md) · [VSCode 扩展启动步骤](vscode-extension/README.md)
 
 ## 使用示例
 
@@ -56,6 +60,9 @@ tree
 | `move <id> <dx> <dy>` | 按增量移动图形或整棵子树 |
 | `scale <id> <factor>` | 按正有限因子同时缩放位置和尺寸 |
 | `set <id> <attr> <value>` | 修改几何、公共样式或文字内容 |
+| `create box <id> <x> <y> <w> <h> "label"` | 创建由矩形和文字组成的复合图形，启用时支持 `set <id> fill <color>` 和 `set <id> label "content"` |
+| `stats` | 按深度优先首次出现顺序统计叶子类型，并给出容器数 |
+| `dir` | 列出进程当前目录的直接子项 |
 | `tree [id]` | 显示整份文档或指定图形的完整子树 |
 | `show <id>` | 显示图形属性与真实父节点 |
 | `help` | 显示命令语法 |
@@ -83,7 +90,7 @@ tree
 
 读取 UTF-8 XML 1.0 SVG，支持六种内置类型及其嵌套结构、同级顺序、显式公共样式和文字。几何值支持有限数及 px 单位，未提供的图形几何属性按 0 处理。画布需提供正的 width/height，或由 viewBox 推导尺寸；viewBox 须以 (0,0) 为原点且与画布尺寸一致。
 
-不支持的元素、transform、CSS、字体等属性，以及 DTD 和处理指令会明确报错。本项目导出的文件可以完整读回。box 与动态插件属于后续阶段，当前创建 box 会报 unknown shape type。
+不支持的元素、transform、CSS、字体等属性，以及 DTD 和处理指令会明确报错。本项目导出的文件可以完整读回。装入 box 插件后可读回带 `data-kind="box"` 的复合图形。关闭该插件时，已保存的复合图形按普通 `g` 读入。
 
 ## 回放课程示例
 
@@ -92,11 +99,11 @@ tree
 ```powershell
 npm run build
 New-Item -ItemType Directory -Force examples/output | Out-Null
-cmd /c "node dist/bootstrap/Main.js < examples\flowchart.txt"
-cmd /c "node dist/bootstrap/Main.js < examples\typical-session.txt"
+cmd /c "node dist/bootstrap/Main.js --no-plugins < examples\flowchart.txt"
+cmd /c "node dist/bootstrap/Main.js --no-plugins < examples\typical-session.txt"
 ```
 
-Linux/macOS 可先执行 `mkdir -p examples/output`，再用 `node dist/bootstrap/Main.js < examples/flowchart.txt` 或对应的典型会话文件回放。
+Linux/macOS 可先执行 `mkdir -p examples/output`，再用 `node dist/bootstrap/Main.js --no-plugins < examples/flowchart.txt` 或对应的典型会话文件回放。
 
 生成的 flowchart.svg 和 demo.svg 位于 examples/output/，可直接用浏览器打开，该目录不纳入版本控制。典型会话预期输出两条错误（非法分组、保存后撤销）和一条自动补 id 警告，随后继续正常执行；流程图示例应无错误。
 

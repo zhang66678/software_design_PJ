@@ -1,0 +1,17 @@
+# Keep the launch directory unchanged across all dir calls
+dir
+read assets/other.svg
+dir
+init
+stats
+create text heading 1 2 "header"
+create g outer
+create rect square 0 0 3 3 in outer
+create box card 120 100 160 60 "开始" in outer
+stats
+tree
+undo
+stats
+dir
+redo
+stats

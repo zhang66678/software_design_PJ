@@ -10,6 +10,10 @@ VSCode 1.147.0 Extension Development Host。Explorer 中只有 `example.svg` 带
 
 删去根闭合标签的 `>` 后，原生大纲显示无符号。撤销这一步即可恢复大纲。解析测试另外验证了未保存的 id 变更、换行、选择偏移和非法 XML。
 
+![未保存的 id 变更实时反映到大纲](live-edit.jpg)
+
+把示例中的 `start` 改为 `start2` 时，文件标签仍标记为未保存，大纲已显示 `rect#start2`。演示前后磁盘上的示例 SVG 的 SHA-256 一致。
+
 ## 注册与控制流
 
 `activate` 创建两个实现并将注册句柄交给 `ExtensionContext.subscriptions`。Explorer 决定何时请求装饰和如何合成徽标，由 `SvgFileDecorationProvider` 根据 URI、文件类型和取消信号返回 `FileDecoration`。编辑器管理文本版本和 Outline 刷新，调用 `SvgSymbolProvider.provideDocumentSymbols` 获取文本快照的符号树，使用 `selectionRange` 导航。扩展负责解析、层级、标签和坐标。
