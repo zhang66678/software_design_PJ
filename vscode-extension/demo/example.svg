@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160">
+  <g id="flowchart">
+    <g id="node">
+      <rect id="start" x="24" y="28" width="160" height="60" fill="#4a90d9"/>
+      <text x="44" y="64">Start</text>
+    </g>
+    <circle id="end" cx="240" cy="58" r="24"/>
+  </g>
+</svg>

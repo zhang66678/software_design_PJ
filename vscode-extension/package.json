@@ -1,0 +1,39 @@
+{
+  "name": "pj1-svg-tools",
+  "displayName": "PJ1 SVG Tools",
+  "description": "Adds SVG file badges and source outline symbols.",
+  "publisher": "pj1-local",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:xml",
+    "onLanguage:svg"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test dist/parseOutline.test.js",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/vscode": "1.85.0",
+    "typescript": "6.0.3"
+  },
+  "contributes": {
+    "configurationDefaults": {
+      "workbench.editorAssociations": {
+        "*.svg": "default"
+      }
+    }
+  }
+}
