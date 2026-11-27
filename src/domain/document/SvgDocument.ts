@@ -133,6 +133,9 @@ export class SvgDocument {
 
   public ungroup(id: string): Shape {
     const group = this.getContainer(id);
+    if (!group.canUngroup) {
+      throw new DomainError(`cannot ungroup composite shape: ${id}`);
+    }
     if (this.getParent(id) === undefined) {
       throw new DomainError(`cannot ungroup top-level container: ${id}`);
     }

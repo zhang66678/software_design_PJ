@@ -27,6 +27,14 @@ export abstract class Shape {
 
   public abstract get type(): string;
 
+  public get kind(): string {
+    return this.type;
+  }
+
+  public get canUngroup(): boolean {
+    return this.isContainer;
+  }
+
   public get isContainer(): boolean {
     return false;
   }

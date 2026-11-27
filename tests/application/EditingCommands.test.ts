@@ -1,3 +1,4 @@
+import type { ShapeFactory } from "../../src/application/factories/ShapeFactory.js";
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import type { Command } from "../../src/application/commands/Command.js";
@@ -7,7 +8,7 @@ import { InitCommand } from "../../src/application/commands/InitCommand.js";
 import { MoveCommand } from "../../src/application/commands/MoveCommand.js";
 import { RedoCommand } from "../../src/application/commands/RedoCommand.js";
 import { UndoCommand } from "../../src/application/commands/UndoCommand.js";
-import { ShapeFactory } from "../../src/application/factories/ShapeFactory.js";
+import { builtinFactory } from "../support/BuiltinFixture.js";
 import { EditorSession } from "../../src/application/session/EditorSession.js";
 import { Rect } from "../../src/domain/shapes/Rect.js";
 
@@ -19,7 +20,7 @@ describe("Editing commands", () => {
   beforeEach(() => {
     session = new EditorSession();
     executor = new CommandExecutor(session);
-    factory = new ShapeFactory();
+    factory = builtinFactory();
   });
 
   it("runs init, create, move, undo and redo through the common command interface", () => {

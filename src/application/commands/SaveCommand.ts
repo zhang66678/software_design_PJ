@@ -28,6 +28,7 @@ export class SaveCommand extends Command {
     const count = document.getShapes().reduce((total, root) => total + [...root.walk()].length, 0);
     this.#storage.save(document, filePath);
     this.#session.setFilePath(filePath);
+    this.#session.markSaved();
     executor.setHistoryBarrier();
     return `saved to ${filePath} (${count} elements)`;
   }

@@ -1,12 +1,11 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { CommandExecutor } from "../../src/application/commands/CommandExecutor.js";
-import { ShapeFactory } from "../../src/application/factories/ShapeFactory.js";
 import { EditorSession } from "../../src/application/session/EditorSession.js";
 import { SvgDocument } from "../../src/domain/document/SvgDocument.js";
-import { CommandRegistry } from "../../src/presentation/cli/CommandRegistry.js";
+import type { CommandRegistry } from "../../src/presentation/cli/CommandRegistry.js";
 import { Tokenizer } from "../../src/presentation/cli/Tokenizer.js";
-import { DocumentFormatter } from "../../src/presentation/formatters/DocumentFormatter.js";
+import { builtinRegistry } from "../support/BuiltinFixture.js";
 import { TestSvgStorage } from "../support/TestSvgStorage.js";
 
 describe("CommandRegistry", () => {
@@ -19,7 +18,7 @@ describe("CommandRegistry", () => {
     session = new EditorSession();
     const executor = new CommandExecutor(session);
     storage = new TestSvgStorage();
-    registry = new CommandRegistry(new ShapeFactory(), session, new DocumentFormatter(), storage);
+    registry = builtinRegistry(session, storage);
     const tokenizer = new Tokenizer();
     run = (line) => registry.parse(tokenizer.tokenize(line)).execute(executor);
   });

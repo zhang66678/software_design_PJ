@@ -6,7 +6,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { execPath } from "node:process";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { SvgCodec } from "../../src/infrastructure/svg/SvgCodec.js";
+import { builtinCodec } from "../support/BuiltinFixture.js";
 
 describe("CLI entry", () => {
   const entry = fileURLToPath(new URL("../../src/bootstrap/Main.js", import.meta.url));
@@ -21,7 +21,7 @@ describe("CLI entry", () => {
     writeFileSync(join(directory, "图 表.svg"), '<svg width="400" height="300"><g id="g1"><rect x="10" width="20" height="30"/><text id="t1">开始 &amp; 结束</text></g></svg>', "utf8");
     writeFileSync(join(directory, "broken.svg"), '<svg width="1" height="1"><rect/></g></svg>', "utf8");
     writeFileSync(join(directory, "duplicate.svg"), '<svg width="1" height="1"><rect id="a"/><circle id="a"/></svg>', "utf8");
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       cwd: directory,
       input: [
         'read "图 表.svg"', "tree", "undo",
@@ -50,7 +50,7 @@ describe("CLI entry", () => {
     assert.ok(result.stdout.includes('text="开始 & 结束"'));
     const original = readFileSync(join(directory, "图 表.svg"), "utf8");
     assert.equal(readFileSync(join(directory, "copy.svg"), "utf8"), original);
-    const loaded = new SvgCodec().decode(original);
+    const loaded = builtinCodec().decode(original);
     assert.deepEqual(loaded.warnings, []);
     assert.equal(loaded.document.getShape("rect1").describe().attributes.x, 15);
   });
@@ -62,7 +62,7 @@ describe("CLI entry", () => {
       assert.ok(basename(directory).startsWith("svg-cli-save-"));
       rmSync(directory, { recursive: true, force: true });
     });
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       cwd: directory,
       input: [
         "save before.svg", "init 400 200", "save",
@@ -97,7 +97,7 @@ describe("CLI entry", () => {
   });
 
   it("reorders siblings and applies the canvas query and resize history rules", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init 400 300",
         "create g scene",
@@ -133,7 +133,7 @@ describe("CLI entry", () => {
   });
 
   it("groups and ungroups siblings while retaining redo across rejected selections", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init",
         "create g scene",
@@ -178,7 +178,7 @@ describe("CLI entry", () => {
   });
 
   it("moves and deletes complete subtrees while preserving history across errors", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init",
         "create g source",
@@ -220,7 +220,7 @@ describe("CLI entry", () => {
   });
 
   it("builds the two-node flowchart and edits nested containers through the real CLI", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init 800 600",
         "create g flowchart",
@@ -269,7 +269,7 @@ describe("CLI entry", () => {
   });
 
   it("runs the rectangle workflow through the real entry and exits at EOF", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init 800 600",
         "create rect r1 10 20 100 50 #4a90d9",
@@ -307,7 +307,7 @@ describe("CLI entry", () => {
   });
 
   it("recovers from failed commands, comments and malformed quotes without losing redo", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "show r1",
         "init",
@@ -351,7 +351,7 @@ describe("CLI entry", () => {
   });
 
   it("handles empty stdin without waiting for another line", () => {
-    const result = spawnSync(execPath, [entry], { input: "", encoding: "utf8", timeout: 10_000 });
+    const result = spawnSync(execPath, [entry, "--no-plugins"], { input: "", encoding: "utf8", timeout: 10_000 });
 
     assert.equal(result.error, undefined);
     assert.equal(result.status, 0);
@@ -360,7 +360,7 @@ describe("CLI entry", () => {
   });
 
   it("preserves Chinese ids and quoted spaced style arguments", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: 'init\ncreate rect "矩形一" 10 20 100 50 "rgb(255, 0, 0)"\nshow 矩形一',
       encoding: "utf8",
       timeout: 10_000,
@@ -374,7 +374,7 @@ describe("CLI entry", () => {
   });
 
   it("processes buffered lines in sequence before EOF", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init", "create rect r1 10 20 100 50",
         ...Array.from({ length: 50 }, () => "move r1 1 0"),
@@ -393,7 +393,7 @@ describe("CLI entry", () => {
   });
 
   it("scales and sets geometry, styles and text with undo and redo", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init", "create rect r1 10 20 100 50",
         "scale r1 2", "show r1", "undo", "show r1", "redo",
@@ -435,7 +435,7 @@ describe("CLI entry", () => {
   });
 
   it("creates, displays, moves and restores lines and text", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init",
         "create line edge 10 20 50 60 black",
@@ -476,7 +476,7 @@ describe("CLI entry", () => {
   });
 
   it("creates, displays, moves and restores circles and ellipses", () => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       input: [
         "init",
         "create circle c1 10.5 20.25 8.5 red",

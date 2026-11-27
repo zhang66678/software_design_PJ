@@ -1,7 +1,7 @@
 import { SaxesParser } from "saxes";
 import { CommandArguments } from "../../application/arguments/CommandArguments.js";
 import { ApplicationError } from "../../application/errors/ApplicationError.js";
-import { ShapeFactory } from "../../application/factories/ShapeFactory.js";
+import type { ShapeFactory } from "../../application/factories/ShapeFactory.js";
 import type { SvgReadResult } from "../../application/ports/SvgStorage.js";
 import { SvgDocument } from "../../domain/document/SvgDocument.js";
 import type { Shape } from "../../domain/shapes/Shape.js";
@@ -16,7 +16,7 @@ interface SvgElementData {
 export class SvgCodec {
   readonly #factory: ShapeFactory;
 
-  public constructor(factory: ShapeFactory = new ShapeFactory()) {
+  public constructor(factory: ShapeFactory) {
     this.#factory = factory;
   }
 
@@ -161,7 +161,8 @@ export class SvgCodec {
 
   private element(shape: Shape, depth: number): string[] {
     const description = shape.describe();
-    const attributes = Object.entries({ id: description.id, ...description.attributes })
+    const kindMarker = shape.kind === description.type ? {} : { "data-kind": shape.kind };
+    const attributes = Object.entries({ id: description.id, ...kindMarker, ...description.attributes })
       .map(([name, value]) => `${name}="${this.escape(String(value))}"`).join(" ");
     const indent = "  ".repeat(depth);
     const tag = `${description.type} ${attributes}`;

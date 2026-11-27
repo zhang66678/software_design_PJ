@@ -28,7 +28,7 @@ export class CreateCommand extends EditCommand {
     const shape = this.#factory.create(this.#type, this.#id, this.#parameters);
     document.add(shape, this.#containerId);
     const parent = document.getParent(shape.id);
-    const placement = parent === undefined ? "" : ` in ${parent.type}#${parent.id}`;
-    return `${shape.type}#${shape.id} created${placement}`;
+    const placement = parent === undefined ? "" : ` in ${parent.kind}#${parent.id}`;
+    return `${shape.kind}#${shape.id} created${placement}`;
   }
 }

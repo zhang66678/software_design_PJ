@@ -4,12 +4,12 @@ import { basename, dirname, join, resolve } from "node:path";
 import { ApplicationError } from "../../application/errors/ApplicationError.js";
 import type { SvgReadResult, SvgStorage } from "../../application/ports/SvgStorage.js";
 import type { SvgDocument } from "../../domain/document/SvgDocument.js";
-import { SvgCodec } from "../svg/SvgCodec.js";
+import type { SvgCodec } from "../svg/SvgCodec.js";
 
 export class NodeSvgStorage implements SvgStorage {
   readonly #codec: SvgCodec;
 
-  public constructor(codec: SvgCodec = new SvgCodec()) {
+  public constructor(codec: SvgCodec) {
     this.#codec = codec;
   }
 

@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { SvgDocument } from "../../src/domain/document/SvgDocument.js";
 import { Text } from "../../src/domain/shapes/Text.js";
 import { NodeSvgStorage } from "../../src/infrastructure/storage/NodeSvgStorage.js";
-import { SvgCodec } from "../../src/infrastructure/svg/SvgCodec.js";
+import { builtinCodec } from "../support/BuiltinFixture.js";
 
 describe("NodeSvgStorage", () => {
   let directory: string;
-  const storage = new NodeSvgStorage();
+  const storage = new NodeSvgStorage(builtinCodec());
 
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), "svg-storage-"));
@@ -27,11 +27,11 @@ describe("NodeSvgStorage", () => {
     const document = new SvgDocument(400, 200);
     document.add(new Text("title", 10, 40, "开始 & 结束"));
     storage.save(document, filePath);
-    assert.equal(readFileSync(filePath, "utf8"), new SvgCodec().encode(document));
+    assert.equal(readFileSync(filePath, "utf8"), builtinCodec().encode(document));
     const resized = document.withSize(640, 300);
     storage.save(resized, filePath);
 
-    assert.equal(readFileSync(filePath, "utf8"), new SvgCodec().encode(resized));
+    assert.equal(readFileSync(filePath, "utf8"), builtinCodec().encode(resized));
     assert.deepEqual(readdirSync(directory), ["图 表.svg"]);
   });
 
@@ -65,7 +65,7 @@ describe("NodeSvgStorage", () => {
     const original = readFileSync(filePath);
     const result = storage.read(filePath);
 
-    assert.equal(new SvgCodec().encode(result.document), original.toString("utf8"));
+    assert.equal(builtinCodec().encode(result.document), original.toString("utf8"));
     assert.deepEqual(result.warnings, []);
     assert.deepEqual(readFileSync(filePath), original);
   });

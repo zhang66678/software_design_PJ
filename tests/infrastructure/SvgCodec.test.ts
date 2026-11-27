@@ -8,10 +8,10 @@ import { Line } from "../../src/domain/shapes/Line.js";
 import { Rect } from "../../src/domain/shapes/Rect.js";
 import { Style } from "../../src/domain/shapes/Style.js";
 import { Text } from "../../src/domain/shapes/Text.js";
-import { SvgCodec } from "../../src/infrastructure/svg/SvgCodec.js";
+import { builtinCodec } from "../support/BuiltinFixture.js";
 
 describe("SvgCodec", () => {
-  const codec = new SvgCodec();
+  const codec = builtinCodec();
 
   it("encodes all six types with canvas metadata, nested order and explicit styles", () => {
     const document = new SvgDocument(400, 200);

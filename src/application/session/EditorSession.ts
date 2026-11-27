@@ -3,6 +3,7 @@ import { ApplicationError } from "../errors/ApplicationError.js";
 import { DocumentSnapshot } from "../history/DocumentSnapshot.js";
 
 export class EditorSession {
+  #saved: DocumentSnapshot | undefined;
   #snapshot: DocumentSnapshot | undefined;
   #filePath: string | undefined;
 
@@ -21,6 +22,15 @@ export class EditorSession {
   public replaceDocument(document: SvgDocument, filePath?: string): void {
     this.restore(new DocumentSnapshot(document));
     this.#filePath = filePath;
+    this.#saved = undefined;
+  }
+
+  public markSaved(): void {
+    this.#saved = this.capture();
+  }
+
+  public getSavedDocument(): SvgDocument | undefined {
+    return this.#saved?.restore();
   }
 
   public capture(): DocumentSnapshot {

@@ -13,6 +13,10 @@ export class CommandExecutor {
     this.#session = session;
   }
 
+  public getDocument(): SvgDocument {
+    return this.#session.getDocument();
+  }
+
   public execute(command: EditCommand): string {
     const before = this.#session.capture();
     const candidate = before.restore();
@@ -37,7 +41,15 @@ export class CommandExecutor {
 
   public replaceDocument(document: SvgDocument, filePath?: string): void {
     this.#session.replaceDocument(document, filePath);
+    if (filePath !== undefined) {
+      this.#session.markSaved();
+    }
     this.#history.setBarrier();
+  }
+
+  public resizeDocument(document: SvgDocument): void {
+    this.#session.restore(new DocumentSnapshot(document));
+    this.setHistoryBarrier();
   }
 
   public setHistoryBarrier(): void {

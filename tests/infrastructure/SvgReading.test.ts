@@ -8,10 +8,10 @@ import { Line } from "../../src/domain/shapes/Line.js";
 import { Rect } from "../../src/domain/shapes/Rect.js";
 import { Style } from "../../src/domain/shapes/Style.js";
 import { Text } from "../../src/domain/shapes/Text.js";
-import { SvgCodec } from "../../src/infrastructure/svg/SvgCodec.js";
+import { builtinCodec } from "../support/BuiltinFixture.js";
 
 describe("SVG reading", () => {
-  const codec = new SvgCodec();
+  const codec = builtinCodec();
   const svg = (body: string): string => `<svg width="400" height="300">${body}</svg>`;
 
   it("round trips all six types, tree order, explicit styles, empty text and XML characters", () => {

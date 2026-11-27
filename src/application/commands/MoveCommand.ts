@@ -21,6 +21,6 @@ export class MoveCommand extends EditCommand {
 
     const shape = document.getShape(this.#id);
     shape.move(this.#dx, this.#dy);
-    return `${shape.type}#${shape.id} moved by (${this.#dx},${this.#dy})`;
+    return `${shape.kind}#${shape.id} moved by (${this.#dx},${this.#dy})`;
   }
 }

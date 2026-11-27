@@ -6,12 +6,12 @@ import { basename, dirname, join, resolve } from "node:path";
 import { execPath } from "node:process";
 import { describe, it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { SvgCodec } from "../../src/infrastructure/svg/SvgCodec.js";
+import { builtinCodec } from "../support/BuiltinFixture.js";
 
 describe("Course examples through the CLI", () => {
   const entry = fileURLToPath(new URL("../../src/bootstrap/Main.js", import.meta.url));
   const examples = fileURLToPath(new URL("../../../examples/", import.meta.url));
-  const codec = new SvgCodec();
+  const codec = builtinCodec();
 
   const prepare = (context: TestContext): string => {
     const directory = mkdtempSync(join(tmpdir(), "svg-course-"));
@@ -26,7 +26,7 @@ describe("Course examples through the CLI", () => {
   };
 
   const replay = (directory: string, name: string, extra: readonly string[] = []) => {
-    const result = spawnSync(execPath, [entry], {
+    const result = spawnSync(execPath, [entry, "--no-plugins"], {
       cwd: directory,
       input: `${readFileSync(join(examples, name), "utf8")}\n${extra.join("\n")}`,
       encoding: "utf8",

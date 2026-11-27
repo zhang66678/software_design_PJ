@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ShapeFactory } from "../../src/application/factories/ShapeFactory.js";
+import { builtinFactory } from "../support/BuiltinFixture.js";
 import { Rect } from "../../src/domain/shapes/Rect.js";
 
 describe("ShapeFactory", () => {
-  const factory = new ShapeFactory();
+  const factory = builtinFactory();
 
   it("creates a concrete rectangle with geometry and an explicit hex fill", () => {
     const shape = factory.create("rect", "r1", ["10", "20", "100", "50", "#4a90d9"]);
